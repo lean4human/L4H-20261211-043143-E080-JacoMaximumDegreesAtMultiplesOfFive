@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Label one has zero predecessors. The zero entry initializes the array and is excluded from every count. The endpoint is included in the arc rule.",
+      "clause": "infinite-jaco-arcs",
+      "conclusion": "The endpoint is twice the current label minus its indegree. The forward arc requires strict label order and a weak upper bound by that endpoint.",
+      "definitions": "The array stores one right endpoint per processed label. The filtered range counts earlier positive labels whose endpoints reach the current label, giving its indegree.",
+      "dependencies": "Natural number recursion, array indexing, and cardinality of a filtered finite range implement the definitions.",
+      "hypotheses": "Incoming arcs have a smaller tail label. The filter enforces positivity and the natural number range enforces strict precedence.",
+      "nonvacuity": "Every queried endpoint is already in the array. The indegree is at most one less than the label, so natural subtraction has its intended integer value.",
+      "quantifiers": "The arc rule applies to all pairs of positive labels. Induction over head labels supplies a right endpoint for each positive label.",
+      "scope_and_credit": "Definition One dot One on printed page two gives the graph used by the first open problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the first and the last label are included. Arcs leaving for larger labels have no edge in the finite graph.",
+      "clause": "finite-truncation",
+      "conclusion": "The finite carrier and restricted adjacency give the induced truncation with orientation forgotten for degree computation.",
+      "definitions": "The subtype over the closed interval of natural numbers is the carrier. Adjacency tests the endpoint relation on the two vertex labels.",
+      "dependencies": "The graph definition depends on the frozen endpoint rule and Mathlib interval and simple graph constructions.",
+      "hypotheses": "Both endpoints of every finite edge belong to the carrier. The infinite graph rule determines relations between these labels.",
+      "nonvacuity": "Order one has a single vertex and every order sampled in the degree formula has a nonempty vertex set.",
+      "quantifiers": "At every positive finite order, vertices are exactly the positive labels bounded above by that order.",
+      "scope_and_credit": "Definition One dot Two and the opening of the Fisher Algorithm on printed pages two and three give the finite truncation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex graph has degree zero. At the terminal label, all incident edges count incoming arcs.",
+      "clause": "maximum-total-degree",
+      "conclusion": "The maximum of simple graph vertex degrees equals the maximum sum of finite indegree and outdegree.",
+      "definitions": "Each undirected edge represents one forward arc by strict label order. Each neighbor contributes once to ordinary total degree.",
+      "dependencies": "Decidable adjacency comes from natural number comparisons. Mathlib supplies maximum degree in the resulting finite simple graph.",
+      "hypotheses": "The arc rule excludes loops and permits only increasing orientation. Both degree contributions are counted within the finite truncation.",
+      "nonvacuity": "Every sampled order is positive, so the finite vertex set is nonempty and the maximum corresponds to a vertex degree.",
+      "quantifiers": "The maximum ranges over all vertices at every relevant finite order, including vertices tied for the maximum.",
+      "scope_and_credit": "Definition One dot Seven gives total degree, and the first open problem uses its maximum value over the finite graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neighboring intervals meet at a cut between integers. A next start one greater than its predecessor gives a singleton interval.",
+      "clause": "ordered-nonempty-blocks",
+      "conclusion": "Growth yields nonempty intervals of consecutive integers listed in the order of their starts.",
+      "definitions": "The block at any index runs from its start through one less than the next start, as used in the membership clauses.",
+      "dependencies": "The discrete natural order works together with the coverage and initial endpoint clauses.",
+      "hypotheses": "The first start is one. Strict growth makes each successive start a greater positive integer.",
+      "nonvacuity": "The starting integer of every block satisfies the lower bound and lies strictly below the next start.",
+      "quantifiers": "A single start function is chosen existentially and its strict growth is required at every natural index starting at zero.",
+      "scope_and_credit": "The first open problem asks for a partition and gives its initial three intervals in ascending order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forty-four and ninety-nine remain included in their blocks. Forty-five and one hundred begin the next blocks.",
+      "clause": "first-two-blocks",
+      "conclusion": "The first block includes one through forty-four. The second includes forty-five through ninety-nine.",
+      "definitions": "The first two closed intervals are represented by successive pairs of starts with the following start excluded.",
+      "dependencies": "The endpoints use the same discrete interval convention as the unique membership clause.",
+      "hypotheses": "Indices zero, one, and two are the initial indices. The initial interval data determine these three lower endpoints.",
+      "nonvacuity": "The given starts strictly increase and both initial intervals contain positive multiples of five.",
+      "quantifiers": "The first three starts constrain the same existential function that defines all intervals.",
+      "scope_and_credit": "The first open problem on printed page eleven gives exactly these first two blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint constraint permits equality at one hundred. The degree rule applies to each sample in the third interval.",
+      "clause": "third-block",
+      "conclusion": "The fourth start is the successor of the chosen endpoint, so the third interval ends at that endpoint inclusively.",
+      "definitions": "The third interval starts at one hundred and ends at the predecessor of the fourth start.",
+      "dependencies": "The endpoint relation uses adjacent starts and the inclusive boundary convention for integer intervals.",
+      "hypotheses": "The lower bound of one hundred on the endpoint keeps the third interval nonempty.",
+      "nonvacuity": "One hundred is guaranteed to lie in the third block and is itself a positive multiple of five.",
+      "quantifiers": "One upper endpoint is chosen with the start function and used throughout the target as the end of the third block.",
+      "scope_and_credit": "The authors give the third lower endpoint and leave its upper endpoint open. The fixed team solution supplies a particular endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A start belongs to its own block. Its immediate predecessor belongs to the preceding block when that block exists.",
+      "clause": "partition-coverage",
+      "conclusion": "Existence gives complete coverage, and uniqueness gives disjoint membership. Together with nonemptiness this gives a partition.",
+      "definitions": "Membership combines a weak lower bound by the current start and a strict upper bound by the next start.",
+      "dependencies": "The clause uses the existential start function and natural number inequalities for interval membership.",
+      "hypotheses": "The order must be positive. The first start and strict growth keep each block within the positive integers.",
+      "nonvacuity": "The existence clause also covers orders between sampled multiples of five and ensures that those orders belong to blocks.",
+      "quantifiers": "Every positive natural number has exactly one natural number index, with the quantified orders covering the whole source domain.",
+      "scope_and_credit": "The original request for a partition on printed page eleven requires complete, disjoint coverage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree condition applies at a sampled lower or upper endpoint when it belongs to the block. The following start begins a new block.",
+      "clause": "degree-law",
+      "conclusion": "The degree equals three times the quotient plus the interval index, extending the corrections zero, one, and two.",
+      "definitions": "The order is five times the quotient, membership uses neighboring starts, and the invariant is the finite maximum total degree.",
+      "dependencies": "The clause uses the same block membership and finite graph model as the preceding clauses.",
+      "hypotheses": "The quotient is at least one and the sampled order lies inside the selected block.",
+      "nonvacuity": "Complete unique membership places every positive multiple of five in one block and gives an applicable equality at every requested order.",
+      "quantifiers": "Every natural interval index and every positive natural quotient are covered by the same existential partition.",
+      "scope_and_credit": "The first open problem gives the pattern. The fixed Trureturing theorem supplies the complete step five construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "006fefbd58b13156a4d7db6de869837ae2c7c71b57eb143e575947d19f7bc6a0",
+  "repository": "lean4human/L4H-20261211-043143-E080-JacoMaximumDegreesAtMultiplesOfFive",
+  "reviewer_operation": "site-review-_nDhOkicOB2DxZWMPr1AMzdF7bNWG1t_BTNkCH7kKQg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original first open problem asks for a partition of positive orders extending the initial corrections. The frozen manuscript specifies the infinite arc rule, the finite maximum total degree, the first two closed intervals, the third lower endpoint and its existential upper endpoint, nonempty consecutive blocks, complete unique membership, and the equality at every positive multiple of five in its block. The Lean proposition encodes each obligation with the same quantifier order. The conjectures about non-repetitive outdegree and the addition law, and the spanning tree count, have separate prompts on the same page.",
+  "source_digest": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3",
+  "target_id": "proposition"
+}
