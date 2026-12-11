@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The infinite Jaco digraph $J_\\infty(1)$ has vertices $v_1,v_2,\\ldots$. It has an arc from $v_i$ to $v_j$ exactly when $i<j$ and $j\\le 2i-d^-(v_i)$, where $d^-(v_i)$ is the indegree in the infinite digraph.",
+      "id": "infinite-jaco-arcs",
+      "lean_fragment": "  let endpoints : ℕ → Array ℕ :=\n    Nat.rec ((Array.empty : Array ℕ).push 0) fun n table =>\n      let label := n + 1\n      let indegree := ((Finset.range label).filter fun i => 1 ≤ i ∧ label ≤ table[i]!).card\n      table.push (2 * label - indegree)\n  let rightEndpoint (i : ℕ) := (endpoints i).back!\n  let adjacent (i j : ℕ) : Prop :=\n    (i < j ∧ j ≤ rightEndpoint i) ∨ (j < i ∧ i ≤ rightEndpoint j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite digraph $J_n(1)$ is induced by $v_1,\\ldots,v_n$.",
+      "id": "finite-truncation",
+      "lean_fragment": "  let graph (n : ℕ) : SimpleGraph ↑(Finset.Icc 1 n) :=\n    { Adj := fun a b => adjacent a.1 b.1\n      symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n      loopless := ⟨fun _ h =>\n        h.elim (fun h => Nat.lt_irrefl _ h.1) (fun h => Nat.lt_irrefl _ h.1)⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its maximum total degree $\\Delta(J_n(1))$ is the maximum, over its vertices, of the sum of indegree and outdegree within $J_n(1)$.",
+      "id": "maximum-total-degree",
+      "lean_fragment": "  let maxDegree (n : ℕ) : ℕ :=\n    letI : DecidableRel (graph n).Adj := by\n      intro a b\n      change Decidable\n        ((a.1 < b.1 ∧ b.1 ≤ (endpoints a.1).back!) ∨\n          (b.1 < a.1 ∧ a.1 ≤ (endpoints b.1).back!))\n      infer_instance\n    (graph n).maxDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find a partition of the positive integers into nonempty intervals of consecutive integers $P_0,P_1,\\ldots$, listed in increasing order.",
+      "id": "ordered-nonempty-blocks",
+      "lean_fragment": "    (∀ q : ℕ, start q < start (q + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $P_0=[1,44]$, $P_1=[45,99]$, and $P_2=[100,b]$ for some integer $b\\ge 100$.",
+      "id": "first-two-blocks",
+      "lean_fragment": "    start 0 = 1 ∧ start 1 = 45 ∧ start 2 = 100 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $P_2=[100,b]$ for some integer $b\\ge 100$.",
+      "id": "third-block",
+      "lean_fragment": "    100 ≤ b ∧ start 3 = b + 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each positive integer must belong to exactly one interval.",
+      "id": "partition-coverage",
+      "lean_fragment": "    (∀ n : ℕ, 1 ≤ n → ∃! q : ℕ, start q ≤ n ∧ n < start (q + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $q\\ge 0$ and every integer $k\\ge 1$ with $5k\\in P_q$, require $\\Delta(J_{5k}(1))=3k+q$.",
+      "id": "degree-law",
+      "lean_fragment": "    ∀ q k : ℕ, 1 ≤ k → start q ≤ 5 * k → 5 * k < start (q + 1) →\n      maxDegree (5 * k) = 3 * k + q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05483f21ab4dabf22188e7d47b7f3fca1c080c93",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for consecutive nonempty integer intervals in increasing order. It fixes the first two intervals, gives the lower endpoint of the third, and requires the maximum total degree at each order divisible by five to be three times the quotient plus the index of the interval containing that order.",
+      "credit": "Johan Kok, Paul Fisher, Bettina Wilkens, Mokhwetha Mabula, and Vivian Mukungunugwa posed the question in the first open problem on printed page eleven of their April 2014 preprint. The Trureturing team later supplied an explicit partition in the case of step five of its theorem on arithmetic progressions.",
+      "motivation": "The authors observed that when the order is five times a positive integer, the maximum total degree is three times that integer plus a correction that is constant on the first blocks. They ask for a partition of all positive orders that continues the pattern.",
+      "statement": "Find a partition of the positive integers into nonempty intervals of consecutive integers $P_0,P_1,\\ldots$, listed in increasing order. Require $P_0=[1,44]$, $P_1=[45,99]$, and $P_2=[100,b]$ for some integer $b\\ge 100$. For every integer $q\\ge 0$ and every integer $k\\ge 1$ with $5k\\in P_q$, require $\\Delta(J_{5k}(1))=3k+q$.",
+      "title": "The maximum-degree partition for Jaco graph orders divisible by five"
+    },
+    "zh": {
+      "contribution": "形式化要求依次给出由连续整数组成的非空区间，固定前两个区间与第三个区间的下端点。对阶数为五的倍数的图，其最大总度数等于该阶数除以五所得整数的三倍，加上该阶数所属区间从零起算的编号。",
+      "credit": "Johan Kok、Paul Fisher、Bettina Wilkens、Mokhwetha Mabula 与 Vivian Mukungunugwa 在二〇一四年四月预印本印刷版第十一页的第一道开放问题提出此问。Trureturing 团队后来在关于等差数列的定理中给出了公差为五时的显式分划。",
+      "motivation": "原作者观察到，阶数是某个正整数的五倍时，最大总度数等于该正整数的三倍再加一个修正量，修正量在最初几个区间内分别保持恒定。他们询问如何将这一规律延伸到覆盖全部正整数阶数的分划。",
+      "statement": "把正整数按从小到大的顺序分划成由连续整数组成的非空区间 $P_0,P_1,\\ldots$。要求 $P_0=[1,44]$、$P_1=[45,99]$，并且存在整数 $b\\ge 100$ 使 $P_2=[100,b]$。对每个整数 $q\\ge 0$ 和每个整数 $k\\ge 1$，只要 $5k\\in P_q$，就有 $\\Delta(J_{5k}(1))=3k+q$。",
+      "title": "Jaco 图阶数为五的倍数时的最大度数分划"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043143-E080-JacoMaximumDegreesAtMultiplesOfFive",
+  "review_scope": {
+    "boundary_cases": "The first three lower endpoints are one, forty-five, and one hundred. The upper endpoint of the third interval is at least one hundred. The strict upper bound by the next start includes the stated closed upper endpoint.",
+    "correspondence": {
+      "conclusion": "There exist an increasing sequence of interval starts and an upper endpoint for the third interval. These data partition the positive integers and satisfy the maximum total degree equation at the sampled orders.",
+      "correspondence": "The Lean array carries the right endpoints of all previously processed positive labels. The finite simple graph removes orientation while preserving total degree. A consecutive pair of starts describes the closed integer interval up to one less than the next start.",
+      "definitions": "Definitions One dot One, One dot Two, and One dot Seven and the finite truncation on printed page three determine the infinite arc rule, the finite induced graph, and ordinary total degree.",
+      "hypotheses": "The orders are positive integers. The intervals are nonempty and ordered by increasing endpoints. The formula applies to a positive multiple of five when that order lies in the given interval.",
+      "reviewer": "site-review-_nDhOkicOB2DxZWMPr1AMzdF7bNWG1t_BTNkCH7kKQg",
+      "scope": "The target covers the first open problem of the 2014 preprint. The same page lists the other conjectures and the spanning tree count separately. The arithmetic progression theorem supplies the step five construction for this question.",
+      "source_statement": "The first open problem on printed page eleven records the rule on the first two intervals, leaves the upper endpoint of the third interval unspecified, and asks for a partition extending that rule."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic, finite sets, arrays, finite simple graphs, and their maximum degree. The fixed upstream progression theorem supplies the partition and degree rule in the solution.",
+    "domains": "Vertex labels, positive finite orders, multiples of five, and interval indices use natural numbers. Positivity is explicit for orders being partitioned and for the quotient by five. Indices of intervals start at zero.",
+    "nonvacuity": "Strictly increasing starts make every interval nonempty. Unique membership covers every positive order and places every positive multiple of five in one block. The initial blocks contain sampled orders.",
+    "preparer": "site-publication-05483f21ab4dabf22188e7d47b7f3fca1c080c93",
+    "reviewer": "site-review-_nDhOkicOB2DxZWMPr1AMzdF7bNWG1t_BTNkCH7kKQg",
+    "source_sha256": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3",
+    "target_digest": "6e568edb22b1d2c5c3e7bb1dac05bb6a2dd26e8a454e12412bbecc049c7b4191"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok",
+      "Paul Fisher",
+      "Bettina Wilkens",
+      "Mokhwetha Mabula",
+      "Vivian Mukungunugwa"
+    ],
+    "locator": "First open problem on printed page eleven.",
+    "path": "README.md",
+    "prior_credit": "The Trureturing team gave an explicit partition by specializing its maximum-degree formula for arithmetic progressions to step five.",
+    "revision": "05483f21ab4dabf22188e7d47b7f3fca1c080c93",
+    "sha256": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3"
+  },
+  "source_digest": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3",
+  "sources": {
+    "README.md": {
+      "sha256": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The first open problem on page eleven of the original Jaco graph preprint. -/\ndef wishpool_target_prop : Prop :=\n  let endpoints : ℕ → Array ℕ :=\n    Nat.rec ((Array.empty : Array ℕ).push 0) fun n table =>\n      let label := n + 1\n      let indegree := ((Finset.range label).filter fun i => 1 ≤ i ∧ label ≤ table[i]!).card\n      table.push (2 * label - indegree)\n  let rightEndpoint (i : ℕ) := (endpoints i).back!\n  let adjacent (i j : ℕ) : Prop :=\n    (i < j ∧ j ≤ rightEndpoint i) ∨ (j < i ∧ i ≤ rightEndpoint j)\n  let graph (n : ℕ) : SimpleGraph ↑(Finset.Icc 1 n) :=\n    { Adj := fun a b => adjacent a.1 b.1\n      symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n      loopless := ⟨fun _ h =>\n        h.elim (fun h => Nat.lt_irrefl _ h.1) (fun h => Nat.lt_irrefl _ h.1)⟩ }\n  let maxDegree (n : ℕ) : ℕ :=\n    letI : DecidableRel (graph n).Adj := by\n      intro a b\n      change Decidable\n        ((a.1 < b.1 ∧ b.1 ≤ (endpoints a.1).back!) ∨\n          (b.1 < a.1 ∧ a.1 ≤ (endpoints b.1).back!))\n      infer_instance\n    (graph n).maxDegree\n  ∃ (start : ℕ → ℕ) (b : ℕ),\n    start 0 = 1 ∧ start 1 = 45 ∧ start 2 = 100 ∧\n    100 ≤ b ∧ start 3 = b + 1 ∧\n    (∀ q : ℕ, start q < start (q + 1)) ∧\n    (∀ n : ℕ, 1 ≤ n → ∃! q : ℕ, start q ≤ n ∧ n < start (q + 1)) ∧\n    ∀ q k : ℕ, 1 ≤ k → start q ≤ 5 * k → 5 * k < start (q + 1) →\n      maxDegree (5 * k) = 3 * k + q\n",
+    "state": "preparing",
+    "target_digest": "6e568edb22b1d2c5c3e7bb1dac05bb6a2dd26e8a454e12412bbecc049c7b4191"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这一分划确定了阶数为五的倍数时，最大度数相对序号三倍的修正量在哪些位置增加。"
         }
       },
+      "review": {
+        "boundary_cases": "The first three lower endpoints are one, forty-five, and one hundred. The upper endpoint of the third interval is at least one hundred. The strict upper bound by the next start includes the stated closed upper endpoint.",
+        "correspondence": {
+          "conclusion": "There exist an increasing sequence of interval starts and an upper endpoint for the third interval. These data partition the positive integers and satisfy the maximum total degree equation at the sampled orders.",
+          "correspondence": "The Lean array carries the right endpoints of all previously processed positive labels. The finite simple graph removes orientation while preserving total degree. A consecutive pair of starts describes the closed integer interval up to one less than the next start.",
+          "definitions": "Definitions One dot One, One dot Two, and One dot Seven and the finite truncation on printed page three determine the infinite arc rule, the finite induced graph, and ordinary total degree.",
+          "hypotheses": "The orders are positive integers. The intervals are nonempty and ordered by increasing endpoints. The formula applies to a positive multiple of five when that order lies in the given interval.",
+          "reviewer": "site-review-_nDhOkicOB2DxZWMPr1AMzdF7bNWG1t_BTNkCH7kKQg",
+          "scope": "The target covers the first open problem of the 2014 preprint. The same page lists the other conjectures and the spanning tree count separately. The arithmetic progression theorem supplies the step five construction for this question.",
+          "source_statement": "The first open problem on printed page eleven records the rule on the first two intervals, leaves the upper endpoint of the third interval unspecified, and asks for a partition extending that rule."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic, finite sets, arrays, finite simple graphs, and their maximum degree. The fixed upstream progression theorem supplies the partition and degree rule in the solution.",
+        "domains": "Vertex labels, positive finite orders, multiples of five, and interval indices use natural numbers. Positivity is explicit for orders being partitioned and for the quotient by five. Indices of intervals start at zero.",
+        "evidence": {
+          "audit_sha256": "05a3727419c40db901d535dadb8d95613d6198bfa7428535a2f2d34c34ec82fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "006fefbd58b13156a4d7db6de869837ae2c7c71b57eb143e575947d19f7bc6a0"
+        },
+        "nonvacuity": "Strictly increasing starts make every interval nonempty. Unique membership covers every positive order and places every positive multiple of five in one block. The initial blocks contain sampled orders.",
+        "preparer": "site-publication-05483f21ab4dabf22188e7d47b7f3fca1c080c93",
+        "reviewer": "site-review-_nDhOkicOB2DxZWMPr1AMzdF7bNWG1t_BTNkCH7kKQg",
+        "source_sha256": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3",
+        "target_digest": "6e568edb22b1d2c5c3e7bb1dac05bb6a2dd26e8a454e12412bbecc049c7b4191"
+      },
       "source": {
         "authors": [
           "Johan Kok",
@@ -38,7 +62,7 @@
         "revision": "05483f21ab4dabf22188e7d47b7f3fca1c080c93",
         "sha256": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e568edb22b1d2c5c3e7bb1dac05bb6a2dd26e8a454e12412bbecc049c7b4191"
     }
   }
