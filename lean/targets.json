@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043143-E080-JacoMaximumDegreesAtMultiplesOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find a partition of the positive integers into nonempty intervals of consecutive integers $P_0,P_1,\\ldots$, listed in increasing order. Require $P_0=[1,44]$, $P_1=[45,99]$, and $P_2=[100,b]$ for some integer $b\\ge 100$. For every integer $q\\ge 0$ and every integer $k\\ge 1$ with $5k\\in P_q$, require $\\Delta(J_{5k}(1))=3k+q$.",
+          "title": "The maximum-degree partition for Jaco graph orders divisible by five",
+          "value": "The partition identifies the orders divisible by five at which the correction to three times the progression index increases."
+        },
+        "zh": {
+          "statement": "把正整数按从小到大的顺序分划成由连续整数组成的非空区间 $P_0,P_1,\\ldots$。要求 $P_0=[1,44]$、$P_1=[45,99]$，并且存在整数 $b\\ge 100$ 使 $P_2=[100,b]$。对每个整数 $q\\ge 0$ 和每个整数 $k\\ge 1$，只要 $5k\\in P_q$，就有 $\\Delta(J_{5k}(1))=3k+q$。",
+          "title": "Jaco 图阶数为五的倍数时的最大度数分划",
+          "value": "这一分划确定了阶数为五的倍数时，最大度数相对序号三倍的修正量在哪些位置增加。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok",
+          "Paul Fisher",
+          "Bettina Wilkens",
+          "Mokhwetha Mabula",
+          "Vivian Mukungunugwa"
+        ],
+        "locator": "First open problem on printed page eleven.",
+        "path": "README.md",
+        "prior_credit": "The Trureturing team gave an explicit partition by specializing its maximum-degree formula for arithmetic progressions to step five.",
+        "revision": "05483f21ab4dabf22188e7d47b7f3fca1c080c93",
+        "sha256": "a6b811881e7472ad053510c2b185a78c0e7f7d62ad1a8392dc4ae6a435bf6be3"
+      },
+      "state": "preparing",
+      "target_digest": "6e568edb22b1d2c5c3e7bb1dac05bb6a2dd26e8a454e12412bbecc049c7b4191"
+    }
+  }
 }
